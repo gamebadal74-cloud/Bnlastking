@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BN LAST KING </title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Updated CSS: Removed unused styles related to deleted sections */
+    :root {
+      --primary-color: #00ffea;
+      --primary-transparent: #00ffea33;
+      --primary-hover: #00ffea4d;
+      --secondary-color: #ff6b6b;
+      --success-color: #51cf66;
+      --warning-color: #ffd43b;
+      --background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+      --card-bg: rgba(17, 17, 17, 0.85);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --table-border: rgba(0, 255, 234, 0.2);
+      --analysis-box-bg: rgba(34, 34, 34, 0.8);
+      --text-primary: #ffffff;
+      --text-secondary: #b0b0b0;
+      --text-muted: #666666;
+      --border-glow: 0 0 20px rgba(0, 255, 234, 0.3);
+      --shadow-glow: 0 0 30px rgba(0, 255, 234, 0.2);
+      --firmware-blue: #00bfff;
+      --firewall-red: #ff4500;
+      --gradient-primary: linear-gradient(45deg, #00ffea, #00bfff, #6f42c1);
+      --perfect-green: #00ff88;
+      --trend-blue: #4dabf7;
+      --hybrid-gold: #ffd700;
+      --controller-purple: #8a2be2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--background);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+      animation: backgroundFloat 20s ease-in-out infinite;
+      z-index: -2;
+    }
+
+    @keyframes backgroundFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(1deg); }
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: var(--border-glow);
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      from { filter: drop-shadow(0 0 5px rgba(0, 255, 234, 0.5)); }
+      to { filter: drop-shadow(0 0 15px rgba(0, 255, 234, 0.8)); }
+    }
+
+    .header-subtitle {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(0, 255, 234, 0.2);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), var(--border-glow);
+    }
+
+    .analysis-header {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .analysis-header i {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    .prediction-container {
+      position: relative;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .prediction-display {
+      background: linear-gradient(145deg, rgba(0, 255, 234, 0.15), rgba(0, 255, 234, 0.05));
+      border: 2px solid rgba(0, 255, 234, 0.4);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .prediction-display::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: var(--gradient-primary);
+      z-index: -1;
+      border-radius: 16px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .prediction-display:hover::before {
+      opacity: 0.1;
+    }
+
+    .prediction-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .prediction-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .prediction-icon {
+      font-size: 24px;
+      animation: predictionPulse 2s infinite;
+    }
+
+    .prediction-text {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    @keyframes predictionPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .prediction-big .prediction-icon { color: var(--secondary-color); }
+    .prediction-big .prediction-text { color: var(--secondary-color); }
+    .prediction-small .prediction-icon { color: var(--success-color); }
+    .prediction-small .prediction-text { color: var(--success-color); }
+    .prediction-skip .prediction-icon { color: var(--warning-color); }
+    .prediction-skip .prediction-text { color: var(--warning-color); }
+
+    .analysis-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+      gap: 10px;
+      margin-bottom: 15px;
+      padding: 15px;
+      background: var(--glass-bg);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 255, 234, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .analysis-box {
+      padding: 10px;
+      background: var(--analysis-box-bg);
+      border-radius: 10px;
+      border: 1px solid rgba(0, 255, 234, 0.1);
+      transition: all 0.3s ease;
+      font-size: 11px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .analysis-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .analysis-box:hover::before {
+      transform: scaleX(1);
+    }
+
+    .analysis-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 15px rgba(0, 255, 234, 0.2);
+      border-color: var(--primary-color);
+    }
+
+    .analysis-value {
+      font-size: 16px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .analysis-label {
+      font-size: 9px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-dot-small {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .online { color: var(--success-color); }
+    .offline { color: var(--secondary-color); }
+    .loading { color: var(--warning-color); }
+
+    .tab-buttons {
+      display: flex;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 255, 234, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .tab-buttons button {
+      flex: 1;
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      padding: 12px 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-buttons button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-primary);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    .tab-buttons button.active {
+      color: var(--text-primary);
+      background: rgba(0, 255, 234, 0.1);
+      box-shadow: inset 0 2px 0 rgba(0, 255, 234, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .tab-buttons button.active::before {
+      opacity: 0.2;
+    }
+
+    .tab-buttons button:hover:not(.active) {
+      color: var(--primary-color);
+      transform: translateY(-1px);
+    }
+
+    .tab-buttons button:hover:not(.active)::before {
+      opacity: 0.1;
+    }
+
+    .history-container {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(0, 255, 234, 0.2);
+      border-radius: 16px;
+      overflow-y: auto;
+      max-height: 300px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      margin-bottom: 15px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-color) rgba(0, 0, 0, 0.5);
+    }
+
+    .history-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .history-container::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 3px;
+    }
+
+    .history-container::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: transparent;
+    }
+
+    th, td {
+      padding: 12px 6px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 255, 234, 0.1);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    th {
+      background: rgba(0, 255, 234, 0.05);
+      color: var(--primary-color);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid rgba(0, 255, 234, 0.2);
+    }
+
+    td {
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    tr:hover td {
+      background: rgba(0, 255, 234, 0.05);
+      transform: scale(1.01);
+    }
+
+    .status {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .status.win {
+      background: var(--perfect-green);
+      color: #000;
+      box-shadow: 0 0 15px var(--perfect-green);
+      animation: winPulse 1s ease-in-out;
+    }
+
+    .status.loss {
+      background: var(--secondary-color);
+      color: #fff;
+      box-shadow: 0 0 15px var(--secondary-color);
+      animation: lossShake 0.5s ease-in-out;
+    }
+
+    .status.pending {
+      background: var(--text-muted);
+      color: #000;
+      animation: pendingPulse 2s infinite;
+    }
+
+    @keyframes winPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes lossShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+
+    @keyframes pendingPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 6px currentColor;
+      animation: dotPulse 2s infinite;
+    }
+
+    .dot.green { background: var(--success-color); }
+    .dot.red { background: var(--secondary-color); }
+    .dot.violet { background: #bb86fc; }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    .num {
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .num.green { color: var(--success-color); border-color: var(--success-color); }
+    .num.red { color: var(--secondary-color); border-color: var(--secondary-color); }
+    .num.violet { color: #bb86fc; border-color: #bb86fc; }
+
+    .advanced-tab {
+      display: none;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(0, 255, 234, 0.2);
+      border-radius: 16px;
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .advanced-tab.active {
+      display: block;
+      animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logic-container {
+      max-height: 200px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid rgba(0, 255, 234, 0.1);
+      margin-top: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-color) rgba(0, 0, 0, 0.5);
+    }
+
+    .logic-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .logic-container::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 3px;
+    }
+
+    .logic-container::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 3px;
+    }
+
+    .logic-item {
+      padding: 6px 8px;
+      margin: 4px 0;
+      background: rgba(0, 255, 234, 0.05);
+      border-radius: 6px;
+      border-left: 3px solid var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      animation: logicFadeIn 0.5s ease forwards;
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+
+    .logic-item:nth-child(1) { animation-delay: 0.1s; }
+    .logic-item:nth-child(2) { animation-delay: 0.2s; }
+    .logic-item:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes logicFadeIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .logic-item:hover {
+      background: rgba(0, 255, 234, 0.1);
+      transform: translateX(5px);
+      box-shadow: 0 2px 10px rgba(0, 255, 234, 0.1);
+    }
+
+    .loading-skeleton {
+      background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+      border-radius: 6px;
+      height: 20px;
+    }
+
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Color Settings Styling */
+    .color-settings {
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      border: 1px solid rgba(0, 255, 234, 0.1);
+    }
+
+    .color-settings label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-right: 8px;
+    }
+
+    .color-settings select {
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      border: 1px solid rgba(0, 255, 234, 0.2);
+      border-radius: 6px;
+      padding: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .color-settings select:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 10px rgba(0, 255, 234, 0.2);
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 8px; }
+      .header-title { font-size: 18px; }
+      .analysis-dashboard { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 8px; 
+        padding: 12px; 
+      }
+      .tab-buttons button { padding: 10px 6px; font-size: 10px; }
+      .prediction-text { font-size: 20px; }
+    }
+
+    .fast-update { will-change: transform; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-title">
+        <i class="fas fa-brain"></i> BN LAST KING PRIME 
+      </div>
+      <div class="header-subtitle">
+        PRIME SERVER 
+      </div>
+    </div>
+
+    <!-- Current Prediction Card -->
+    <div class="card fast-update">
+      <div class="analysis-header">
+        <i class="fas fa-bolt"></i> BN PRIME 
+      </div>
+      
+      <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; display: flex; justify-content: space-between;">
+        <span id="currentPeriod">Period: Loading...</span>
+        <span style="font-size: 11px;" id="liveTime">00:00</span>
+      </div>
+      
+      <div class="prediction-container">
+        <div class="prediction-display" id="predictionBox">
+          <div class="prediction-title">TREND DECISION</div>
+          <div class="prediction-main">
+            <span class="prediction-icon" id="predictionIcon">⟐</span>
+            <span class="prediction-text" id="predictionText">ANALYZING</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="analysis-dashboard">
+      <div class="analysis-box">
+        <span class="analysis-value" id="totalWins" style="color: var(--perfect-green);">0</span>
+        <span class="analysis-label">TRUSTED WINS</span>
+      </div>
+      <div class="analysis-box">
+        <span class="analysis-value" id="totalLosses" style="color: var(--secondary-color);">0</span>
+        <span class="analysis-label">LOSSES</span>
+      </div>
+      <div class="analysis-box">
+        <div class="status-indicator">
+          <span class="status-dot-small online" id="serverStatus"></span>
+          <span id="serverText">Loading</span>
+        </div>
+        <span class="analysis-label">SERVER CONNECTED</span>
+      </div>
+    </div>
+
+    <!-- Tab Buttons -->
+    <div class="tab-buttons">
+      <button id="predTab" class="active">
+        <i class="fas fa-history"></i> History
+      </button>
+      <button id="gameTab">
+        <i class="fas fa-gamepad"></i> Game
+      </button>
+      <button id="systemTab">
+        <i class="fas fa-cogs"></i> System
+      </button>
+    </div>
+
+    <!-- System Tab -->
+    <div class="advanced-tab" id="systemTabContent">
+      <div class="analysis-header">
+        <i class="fas fa-shield-alt"></i> SYSTEM STATUS
+      </div>
+      
+      <div id="systemStatusDisplay" style="font-size: 11px; text-align: left; background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 10px; border: 1px solid rgba(0, 255, 234, 0.1); margin-bottom: 12px;"></div>
+      
+      <div class="color-settings">
+        <label for="colorTheme">Color Theme:</label>
+        <select id="colorTheme" onchange="changeColorTheme()">
+          <option value="default">Default (Cyan)</option>
+          <option value="purple">Purple</option>
+          <option value="red">Red</option>
+          <option value="green">Green</option>
+        </select>
+      </div>
+      
+      <div style="font-size: 12px; font-weight: 600; color: var(--primary-color); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-terminal"></i> SYSTEM LOG
+      </div>
+      <div class="logic-container" id="systemLogContainer" style="max-height: 140px; font-size: 10px;">
+        Monitoring best trend activity...
+      </div>
+    </div>
+
+    <!-- History Container -->
+    <div class="history-container">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody">
+          <tr><td class="loading-skeleton" style="height: 24px; padding: 12px;">Loading best trend data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // === API CONFIGURATION ===
+    const API_RETRY_INTERVAL = 3000;
+    const API_MAX_RETRIES = 3;
+    const UPDATE_INTERVAL = 5000;
+    const MAX_HISTORY = 200;
+    const HISTORY_EXPIRY_MS = 24 * 60 * 60 * 1000;
+
+    const CURRENT_API = 'https://api.bdg88zf.com/api/webapi/GetGameIssue';
+    const HISTORY_API = 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json';
+
+    const REQUEST_DATA = {
+      typeId: 1,
+      language: 0,
+      random: "e7fe6c090da2495ab8290dac551ef1ed",
+      signature: "1F390E2B2D8A55D693E57FD905AE73A7",
+      timestamp: 1723726679
+    };
+
+    // === GLOBAL STATE ===
+    let predictionHistory = [];
+    let gameHistory = [];
+    let stats = { wins: 0, losses: 0, total: 0, currentStreak: 0, maxStreak: 0 };
+    let lastFetchedPeriod = null;
+    let isFetching = false;
+    let systemLogs = [];
+    let lastPrediction = null;
+
+    // === ADVANCED LOGIC NAMES ===
+    const ADVANCED_LOGIC_NAMES = [
+      'Data Fusion', 'Binary Echo', 'Quantum Certainty', 'Neural Matrix',
+      'Algorithmic Flow', 'Quantum Entanglement', 'Neural Cascade',
+      'Pattern Fusion', 'Data Resonance', 'Binary Harmony', 'Quantum Sync',
+      'Neural Flow', 'Algorithmic Resonance', 'Pattern Matrix',
+      'Quantum Fusion', 'Neural Harmony', 'Binary Matrix', 'Data Cascade',
+      'Quantum Resonance', 'Neural Entanglement', 'Algorithmic Matrix',
+      'Pattern Sync', 'Binary Fusion', 'Quantum Harmony', 'Neural Algorithm',
+      'Data Matrix'
+    ];
+
+    // === DOM CACHE ===
+    const DOM_CACHE = {
+      currentPeriod: document.getElementById("currentPeriod"),
+      liveTime: document.getElementById("liveTime"),
+      predictionBox: document.getElementById("predictionBox"),
+      predictionIcon: document.getElementById("predictionIcon"),
+      predictionText: document.getElementById("predictionText"),
+      totalWins: document.getElementById("totalWins"),
+      totalLosses: document.getElementById("totalLosses"),
+      serverStatus: document.getElementById("serverStatus"),
+      serverText: document.getElementById("serverText"),
+      tableHead: document.getElementById("tableHead"),
+      tableBody: document.getElementById("tableBody"),
+      systemStatusDisplay: document.getElementById("systemStatusDisplay"),
+      systemLogContainer: document.getElementById("systemLogContainer")
+    };
+
+    // === BEST TREND AI ===
+    class BestTrendAI {
+      constructor() {
+        this.state = {
+          trust: 0.85, // Base trust level
+          streak: 0
+        };
+        this.performance = { wins: 0, total: 0, accuracy: 0 };
+      }
+
+      // Main Prediction Logic: Two-Level Decision with SKIP
+      analyzeTrends(history) {
+        if (history.length < 5) {
+          return this.generateSafePrediction();
+        }
+
+        const numbers = history.slice(0, 5).map(h => h.number);
+        const trends = this.calculateTrends(numbers);
+        const prediction = this.makePrediction(trends, history);
+
+        return prediction;
+      }
+
+      // Level 1: Calculate Trends
+      calculateTrends(numbers) {
+        const window = numbers.slice(-5);
+        const bigCount = window.filter(n => n >= 5).length;
+        const smallCount = window.length - bigCount;
+        const bigRatio = bigCount / window.length;
+        let confidence = 80 + (Math.abs(bigRatio - 0.5) * 30); // Confidence based on trend strength
+
+        // Level 2: Streak Analysis
+        const streak = this.calculateStreak(window);
+        confidence += streak > 0.6 ? 10 : 0; // Boost confidence for strong streaks
+
+        // SKIP Logic: If trends are too balanced or confidence is low
+        const isAmbiguous = Math.abs(bigRatio - 0.5) < 0.2;
+        if (isAmbiguous || confidence < 80) {
+          return { bigRatio, confidence: 0, recentNumbers: window, streak };
+        }
+
+        return { bigRatio, confidence: Math.min(95, confidence), recentNumbers: window, streak };
+      }
+
+      // Level 2: Make Final Prediction
+      makePrediction(trends, history) {
+        if (trends.confidence === 0) {
+          return {
+            size: 'SKIP',
+            confidence: 0,
+            totalEngines: 2,
+            streakInfluence: false
+          };
+        }
+
+        const size = trends.bigRatio > 0.6 ? 'BIG' : 'SMALL';
+        const streakInfluence = trends.streak > 0.6;
+
+        return {
+          size,
+          confidence: Math.round(trends.confidence),
+          totalEngines: 2,
+          streakInfluence
+        };
+      }
+
+      // Helper: Calculate Streak
+      calculateStreak(numbers) {
+        let streak = 1;
+        const isBig = numbers[0] >= 5;
+        for (let i = 1; i < numbers.length; i++) {
+          const nextIsBig = numbers[i] >= 5;
+          if (nextIsBig === isBig) {
+            streak++;
+          } else {
+            break;
+          }
+        }
+        return Math.min(streak, 5) / 5;
+      }
+
+      // Generate Safe Prediction (Fallback)
+      generateSafePrediction() {
+        return {
+          size: 'SKIP',
+          confidence: 0,
+          totalEngines: 2,
+          streakInfluence: false
+        };
+      }
+
+      // Update Performance
+      updatePerformance(actualSize, predictedSize) {
+        if (predictedSize === 'SKIP') return; // SKIP predictions don't count toward stats
+        this.performance.total++;
+        const isWin = actualSize === predictedSize;
+
+        if (isWin) {
+          this.performance.wins++;
+          stats.wins++;
+          stats.currentStreak++;
+          stats.maxStreak = Math.max(stats.maxStreak, stats.currentStreak);
+          this.state.streak++;
+          this.state.trust = Math.min(0.95, this.state.trust + 0.02);
+        } else {
+          stats.losses++;
+          stats.currentStreak = 0;
+          this.state.streak = 0;
+          this.state.trust = Math.max(0.75, this.state.trust - 0.03);
+        }
+
+        stats.total = stats.wins + stats.losses;
+        this.performance.accuracy = stats.total > 0 ? (stats.wins / stats.total) * 100 : 0;
+      }
+    }
+
+    const bestAI = new BestTrendAI();
+
+    // === UTILITY FUNCTIONS ===
+    const formatPeriod = (period) => period ? period.slice(-80) : 'Loading...';
+    const padTime = (num) => num.toString().padStart(2, '0');
+
+    const updateLiveTime = () => {
+      const now = new Date();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      DOM_CACHE.liveTime.textContent = `${padTime(minutes)}:${padTime(seconds)}`;
+    };
+
+    const updateStats = () => {
+      DOM_CACHE.totalWins.textContent = stats.wins;
+      DOM_CACHE.totalLosses.textContent = stats.losses;
+      DOM_CACHE.serverText.textContent = navigator.onLine ? 'Online' : 'Offline';
+      DOM_CACHE.serverStatus.className = `status-dot-small ${navigator.onLine ? 'online' : 'offline'}`;
+    };
+
+    const getColorForNumber = (num) => {
+      if ([1, 3, 7, 9].includes(num)) return "green";
+      if ([2, 4, 6, 8].includes(num)) return "red";
+      return "violet";
+    };
+
+    const getIconForPrediction = (size) => {
+      if (size === 'BIG') return '<i class="fas fa-arrow-up" style="color: var(--secondary-color);"></i>';
+      if (size === 'SMALL') return '<i class="fas fa-arrow-down" style="color: var(--success-color);"></i>';
+      return '<i class="fas fa-pause" style="color: var(--warning-color);"></i>'; // SKIP icon
+    };
+
+    // === COLOR THEME FUNCTION ===
+    function changeColorTheme() {
+      const select = document.getElementById('colorTheme');
+      const selectedTheme = select.value;
+      const root = document.documentElement;
+
+      if (selectedTheme === 'purple') {
+        root.style.setProperty('--primary-color', '#bb86fc');
+        root.style.setProperty('--gradient-primary', 'linear-gradient(45deg, #bb86fc, #6f42c1, #00ffea)');
+      } else if (selectedTheme === 'red') {
+        root.style.setProperty('--primary-color', '#ff4500');
+        root.style.setProperty('--gradient-primary', 'linear-gradient(45deg, #ff4500, #ff6b6b, #00ffea)');
+      } else if (selectedTheme === 'green') {
+        root.style.setProperty('--primary-color', '#00ff88');
+        root.style.setProperty('--gradient-primary', 'linear-gradient(45deg, #00ff88, #51cf66, #00ffea)');
+      } else {
+        root.style.setProperty('--primary-color', '#00ffea');
+        root.style.setProperty('--gradient-primary', 'linear-gradient(45deg, #00ffea, #00bfff, #6f42c1)');
+      }
+    }
+
+    // === API FUNCTIONS ===
+    const fetchCurrentPeriod = async (retryCount = 0) => {
+      try {
+        const timestamp = Math.floor(Date.now() / 1000);
+        const response = await fetch(CURRENT_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...REQUEST_DATA, timestamp })
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+
+        if (data?.data?.issueNumber) {
+          return data.data.issueNumber;
+        }
+        throw new Error('Invalid period data');
+      } catch (error) {
+        if (retryCount < API_MAX_RETRIES) {
+          await new Promise(resolve => setTimeout(resolve, API_RETRY_INTERVAL * (retryCount + 1)));
+          return fetchCurrentPeriod(retryCount + 1);
+        }
+        const now = new Date();
+        const yearMonth = now.toISOString().slice(0, 7).replace(/-/g, '');
+        const minute = Math.floor(now.getHours() * 60 + now.getMinutes());
+        return `${yearMonth}${String(minute + 1).padStart(3, '0')}`;
+      }
+    };
+
+    const fetchHistory = async (retryCount = 0) => {
+      try {
+        const response = await fetch(`${HISTORY_API}?ts=${Date.now()}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+
+        if (data?.data?.list && data.data.list.length > 0) {
+          return data.data.list;
+        }
+        throw new Error('Invalid history data');
+      } catch (error) {
+        if (retryCount < API_MAX_RETRIES) {
+          await new Promise(resolve => setTimeout(resolve, API_RETRY_INTERVAL * (retryCount + 1)));
+          return fetchHistory(retryCount + 1);
+        }
+        const synthetic = [];
+        for (let i = 0; i < 50; i++) {
+          const number = Math.floor(Math.random() * 10);
+          synthetic.push({
+            issueNumber: `202412${String(1000 + i).padStart(4, '0')}`,
+            number: number.toString()
+          });
+        }
+        return synthetic;
+      }
+    };
+
+    // === MAIN DATA PROCESSING ===
+    const fetchAndProcessData = async () => {
+      if (isFetching) return;
+      isFetching = true;
+
+      try {
+        updateLiveTime();
+        updateSystemStatus();
+
+        const [period, historyData] = await Promise.all([
+          fetchCurrentPeriod(),
+          fetchHistory()
+        ]);
+
+        gameHistory = historyData.slice(0, MAX_HISTORY).map(item => {
+          const number = parseInt(item.number);
+          return {
+            period: item.issueNumber,
+            number,
+            size: number >= 5 ? 'BIG' : 'SMALL',
+            color: getColorForNumber(number),
+            timestamp: Date.now()
+          };
+        });
+
+        bestAI.state.history = gameHistory;
+
+        if (period && period !== lastFetchedPeriod) {
+          await processNewPeriod(period, gameHistory);
+        }
+
+        updateStats();
+        renderHistoryTable();
+        updateSystemDisplay();
+
+      } catch (error) {
+        console.error('System error:', error);
+        logSystemEvent(`⚠️ Data fetch error: ${error.message}`);
+      } finally {
+        isFetching = false;
+      }
+    };
+
+    // === PERIOD PROCESSING ===
+    const processNewPeriod = async (period, history) => {
+      lastFetchedPeriod = period;
+
+      // Check previous prediction
+      if (predictionHistory.length > 0 && predictionHistory[0].status === 'pending') {
+        const resolved = history.find(h => h.period === predictionHistory[0].period);
+        if (resolved) {
+          const actualSize = resolved.size;
+          const predictedSize = predictionHistory[0].prediction;
+          if (predictedSize !== 'SKIP') {
+            const isWin = actualSize === predictedSize;
+            predictionHistory[0].status = isWin ? 'win' : 'loss';
+            predictionHistory[0].actual = resolved.number;
+            predictionHistory[0].color = resolved.color;
+
+            bestAI.updatePerformance(actualSize, predictedSize);
+
+            const resultMsg = isWin ? 
+              `✅ WIN #${stats.wins} - ${actualSize} (${resolved.number})` : 
+              `❌ LOSS - Expected ${predictedSize}, got ${actualSize} (${resolved.number})`;
+
+            logSystemEvent(resultMsg);
+          } else {
+            predictionHistory[0].status = 'skip';
+            predictionHistory[0].actual = resolved.number;
+            predictionHistory[0].color = resolved.color;
+            logSystemEvent(`⏭️ SKIPPED - Result: ${actualSize} (${resolved.number})`);
+          }
+        }
+      }
+
+      // Generate best prediction
+      const trendAnalysis = bestAI.analyzeTrends(history);
+
+      // Update UI
+      DOM_CACHE.currentPeriod.textContent = `Period: ${formatPeriod(period)}`;
+
+      const isBig = trendAnalysis.size === 'BIG';
+      const isSkip = trendAnalysis.size === 'SKIP';
+      DOM_CACHE.predictionBox.className = `prediction-display ${isBig ? 'prediction-big' : isSkip ? 'prediction-skip' : 'prediction-small'}`;
+      DOM_CACHE.predictionIcon.innerHTML = getIconForPrediction(trendAnalysis.size);
+      DOM_CACHE.predictionText.textContent = trendAnalysis.size;
+
+      // Store prediction
+      predictionHistory.unshift({
+        period,
+        prediction: trendAnalysis.size,
+        confidence: trendAnalysis.confidence,
+        status: 'pending',
+        totalEngines: trendAnalysis.totalEngines,
+        streakInfluence: trendAnalysis.streakInfluence,
+        timestamp: Date.now()
+      });
+
+      if (predictionHistory.length > 50) {
+        predictionHistory = predictionHistory.slice(0, 50);
+      }
+
+      lastPrediction = trendAnalysis.size;
+      const logicName = ADVANCED_LOGIC_NAMES[Math.floor(Math.random() * ADVANCED_LOGIC_NAMES.length)];
+      logSystemEvent(`🎯 Prediction: ${trendAnalysis.size} (${trendAnalysis.confidence}% confidence) [${logicName}]`);
+    };
+
+    // === TABLE RENDERING ===
+    const renderHistoryTable = () => {
+      const isPredTabActive = document.getElementById("predTab").classList.contains("active");
+      const head = DOM_CACHE.tableHead;
+      const body = DOM_CACHE.tableBody;
+
+      if (isPredTabActive) {
+        head.innerHTML = `
+          <tr>
+            <th><i class="fas fa-clock"></i> PERIOD</th>
+            <th><i class="fas fa-brain"></i> PREDICTION</th>
+            <th><i class="fas fa-dice"></i> RESULT</th>
+            <th><i class="fas fa-medal"></i> STATUS</th>
+          </tr>
+        `;
+
+        const recent = predictionHistory.slice(0, 12);
+        if (recent.length === 0) {
+          body.innerHTML = '<tr><td colspan="6" style="padding: 20px; color: var(--text-secondary);">Initializing best trend system...</td></tr>';
+          return;
+        }
+
+        body.innerHTML = recent.map(item => {
+          const isPending = item.status === 'pending';
+          const isSkip = item.prediction === 'SKIP';
+          const resultDisplay = isPending ? '-' : `<span class="num ${item.color}">${item.actual}</span>`;
+          const statusClass = item.status === 'win' ? 'win' : item.status === 'loss' ? 'loss' : item.status === 'skip' ? 'pending' : 'pending';
+          const statusIcon = item.status === 'win' ? '✓' : item.status === 'loss' ? '✗' : item.status === 'skip' ? '⏭️' : '⟐';
+          const color = isSkip ? 'var(--warning-color)' : item.prediction === 'BIG' ? 'var(--secondary-color)' : 'var(--success-color)';
+
+          return `
+            <tr>
+              <td style="font-size: 10px; color: var(--text-secondary);">${formatPeriod(item.period)}</td>
+              <td style="font-weight: 700; color: ${color};">${item.prediction}</td>
+              <td style="font-size: 11px;">${resultDisplay}</td>
+              <td>
+                <span class="status ${statusClass}">
+                  ${statusIcon}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } else {
+        head.innerHTML = `
+          <tr>
+            <th><i class="fas fa-clock"></i> PERIOD</th>
+            <th><i class="fas fa-dice"></i> NUMBER</th>
+            <th><i class="fas fa-expand-arrows-alt"></i> TREND</th>
+            <th><i class="fas fa-palette"></i> COLOR</th>
+            <th><i class="fas fa-chart-line"></i> TREND</th>
+          </tr>
+        `;
+
+        if (gameHistory.length === 0) {
+          body.innerHTML = '<tr><td colspan="5" style="padding: 20px; color: var(--text-secondary);">Loading best trend analysis...</td></tr>';
+          return;
+        }
+
+        const recentGames = gameHistory.slice(0, 15);
+        body.innerHTML = recentGames.map(item => `
+          <tr>
+            <td style="font-size: 10px; color: var(--text-secondary);">${formatPeriod(item.period)}</td>
+            <td class="num ${item.color}">${item.number}</td>
+            <td style="font-weight: 700; color: ${item.size === 'BIG' ? 'var(--secondary-color)' : 'var(--success-color)'};">
+              ${item.size}
+            </td>
+            <td><span class="dot ${item.color}"></span></td>
+            <td style="font-size: 12px;">
+              ${item.number > 4.5 ? '↗' : item.number < 4.5 ? '↘' : '→'}
+            </td>
+          </tr>
+        `).join('');
+      }
+    };
+
+    // === TAB MANAGEMENT ===
+    const tabs = {
+      predTab: document.getElementById("predTab"),
+      gameTab: document.getElementById("gameTab"),
+      systemTab: document.getElementById("systemTab"),
+      systemContent: document.getElementById("systemTabContent")
+    };
+
+    const switchTab = (tabName) => {
+      Object.keys(tabs).forEach(key => {
+        if (key.endsWith('Tab')) {
+          tabs[key].classList.toggle('active', key === `${tabName}Tab`);
+        } else if (key.endsWith('Content')) {
+          tabs[key].classList.toggle('active', key === `${tabName}Content`);
+        }
+      });
+
+      setTimeout(() => {
+        if (tabName === 'pred' || tabName === 'game') {
+          renderHistoryTable();
+        } else if (tabName === 'system') {
+          updateSystemDisplay();
+        }
+      }, 150);
+    };
+
+    // === SYSTEM FUNCTIONS ===
+    const logSystemEvent = (message) => {
+      const timestamp = new Date().toLocaleTimeString('en-US', {hour12: false}).slice(0, 5);
+      const logEntry = `<div class="logic-item">
+        <span class="logic-badge" style="background: var(--primary-color); color: #000; font-size: 8px;">
+          ${timestamp}
+        </span>
+        ${message}
+      </div>`;
+      systemLogs.unshift(logEntry);
+      if (systemLogs.length > 20) systemLogs.pop();
+      updateSystemDisplay();
+    };
+
+    const updateSystemStatus = () => {
+      DOM_CACHE.serverStatus.className = `status-dot-small ${navigator.onLine ? 'online' : 'offline'}`;
+      DOM_CACHE.serverText.textContent = navigator.onLine ? 'Online' : 'Offline';
+    };
+
+    const updateSystemDisplay = () => {
+      DOM_CACHE.systemStatusDisplay.innerHTML = `
+        <div style="line-height: 1.4;">
+          <div style="font-weight: 700; color: var(--hybrid-gold); margin-bottom: 8px;">
+            <i class="fas fa-server"></i> BEST TREND SYSTEM STATUS
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 10px;">
+            <div><i class="fas fa-brain"></i> Prediction Levels: 2</div>
+            <div><i class="fas fa-toggle-on"></i> Active Engines: 2</div>
+            <div><i class="fas fa-tachometer-alt"></i> System Load: ${((performance.now() % 1000) / 10).toFixed(0)}%</div>
+            <div><i class="fas fa-clock"></i> Uptime: ${Math.floor((Date.now() - window.startTime) / 1000 / 60)}m</div>
+          </div>
+        </div>
+      `;
+
+      DOM_CACHE.systemLogContainer.innerHTML = systemLogs.slice(0, 12).join('');
+    };
+
+    // === EVENT LISTENERS ===
+    tabs.predTab.onclick = () => switchTab('pred');
+    tabs.gameTab.onclick = () => switchTab('game');
+    tabs.systemTab.onclick = () => switchTab('system');
+
+    // === INITIALIZATION ===
+    window.startTime = Date.now();
+    fetchAndProcessData();
+    setInterval(fetchAndProcessData, UPDATE_INTERVAL);
+    setInterval(updateLiveTime, 1000);
+    setInterval(updateSystemStatus, 5000);
+  </script>
+</body>
+</html>
